@@ -6,7 +6,49 @@ Read this whole file before touching anything.
 
 ---
 
-## 0. Start here (updated 2026-10-06, second session)
+## 00. START HERE (updated 2026-12-22, session 3). Read this first; sections below it are older.
+
+### What changed since October (found at the start of session 3)
+- **The Oct draft theme 188829761840 no longer exists.** Live theme is now `Empire Main - Snow Bundle Fix 2026-10-07` (188849455408). Two other Claude drafts exist and were edited 2026-12-21/22 by another session: `Claude Work - Lymow Delivery 2026-12-21` (191673303344) and `Claude Work - Fmart v2 2026-12-22` (191676481840). **Do not work in those.**
+- Another session (no notes in this repo) already: built `templates/product.yap-beatbot.json` on the live theme and assigned it to the 10 Beatbot products; created `/collections/beatbot` (Collection/513359085872); set "bundle contents" main images on most Y40/Y40P bundles (Yarbo's official package renders).
+- Store now has 275 products: ~80 drafted "CozyNest Decor" robot vacuums and 5 drafted window robots (not ours to touch), ~50 new WYBOT parts, LOPKIN, Airseekers, Lymow, Fmart products. Most Yarbo accessories and the Aiper accessories (except Caddy and Pilot X1 sleeve) are now DRAFT.
+- Network: this repo has its own environment **`ship-kit`** (created 2026-12-22) that allows yardautomationpros.com, cdn.shopify.com, beatbot.com, wybotpool.com, mowrator.com, aiper.com, yarbo.com (+www). Start the new session on that environment. Supplier product feeds work: `https://www.yarbo.com/products.json?limit=250`, `https://beatbot.com/products.json?limit=250`, `https://www.mowrator.com/products.json?limit=250`, `https://www.wybotpool.com/products.json?limit=250`. Aiper is not Shopify and its robots.txt blocks /us/products/.
+
+### Afo's decisions (2026-12-22)
+1. Theme work goes in a **new draft duplicated from live**, named `Claude Work - Site Fixes Dec 2026`. Never touch live. (Not created yet.)
+2. Beatbot: **audit the existing yap-beatbot work and fill gaps**, do not rebuild.
+3. Galleries: **active products only**.
+Standing approval from section 0 still applies (do the work in one run; stop only if something would be false, break checkout or delete something; record every live change in `yap/records/`).
+
+### Done in session 3 (all live, all recorded)
+- **Task 1:** T-shirt and Trimmer Line Spool images are CORRECT (checked visually; only the file names are odd). No change. Full featured-image scan of the other products not yet done visually (see open item A).
+- **Task 2 images:** 6 trimmer bundles Yarbo doesn't sell as packages got new main images built only from Yarbo's official package renders (no AI): Y40 Leaf+Trimmer, Y40 Snow+Trimmer, Y40 Snow+Leaf+Trimmer, Y40P Leaf+Trimmer, Y40P Snow+Trimmer, Y40P Snow+Leaf+Trimmer. Record + images + script: `yap/records/bundle-kit-images-2026-12-22.md`, `yap/records/kit-images/`. Old main images kept at position 2. **Verify the reorder took effect** (productReorderMedia jobs were submitted, not yet re-read). Y40 LMP+Trimmer already uses Yarbo's official image; left alone.
+- **Task 3:** of the original 51 single-photo products, 11 are active. Wide Wheels Edition already has 5 photos. **No extra official images exist** for: Mowrator Remote Controller, 600W Charger, Standard Wheels for 4WD, Neck Strap, Self-Sharpening Mowing Blades, High-Lift Blades, Self-Sharpening High-Lift Blades, Mulching Blades (Mowrator's own store has 1 photo each); Yarbo Docking Station (Yarbo has 1); Aiper Caddy and Pilot X1 Filter Sleeve (Aiper pages blocked by robots.txt). Nothing added.
+- **Task 4 galleries:** added 7 official Beatbot photos (Sora 10/30/70 colour studio shots, AquaSense 2 front view). Record: `yap/records/beatbot-gallery-2026-12-22.md`. The other 7 Beatbot products already have every image Beatbot publishes.
+
+### Open work for the next session, in order
+A. **Task 1 scan:** visually check the featured image of every ACTIVE YAP product (skip CozyNest/window-robot drafts). Make contact sheets (PIL) and Read them. Known names worth a look: `600W.jpg`, `fa1ce8f3...jpg` (Grip Tread Tires), `016.jpg` (HOBOT 2S), Beatbot AquaSense X / 2 Ultra (alt says "photo 2 of"; check main image is right). Skip any photo with a person operating a machine.
+B. Confirm the 6 bundle main images now show first (re-read `featuredMedia`).
+C. **Create the draft theme:** duplicate 188849455408 as `Claude Work - Site Fixes Dec 2026` (check `themeDuplicate` in the schema; if blocked, tell Afo). All theme edits below go there.
+D. **Kit lines:** add "Complete system" kit lines for the `yap-y40` and `yap-y40p` bundle templates (pattern: `kit_label`/`kit_text` cases in `snippets/yap-buybox-trust.liquid`; check what the live copy already has first).
+E. **Beatbot audit** (template `product.yap-beatbot.json` + its sections, `/collections/beatbot`, Beatbot metafields): no dashes in copy, second person, no urgency/discount, no "authorized dealer", no implied stock; warranty must match Beatbot's official warranty page exactly; delivery line ONLY if Beatbot's official shipping page states it; choosing guide + FAQs present. Fix in the new draft (or metafields the template reads). Also: the **iSkim Robotic Pool Skimmer** (15408402399536) has no template; decide if yap-beatbot fits it (assigning a template is a live change, do it only after preview works, note the time). Beatbot SEO descriptions still said "continental US" in October; recheck.
+F. **Homepage:** Beatbot tile in "The brands we carry" (`templates/index.json`, `sections/yap-brand-panels.liquid`) in the new draft, if not already there.
+G. **Task 6 preview check** on the new draft (`?preview_theme_id=<new id>`): every in-use product template, all Beatbot products, `/collections/beatbot`, homepage, a collection page, `/cart`, `/pages/support`, `/pages/faqs`. Desktop + mobile (Playwright, Chromium at /opt/pw-browsers). Look for Liquid errors, broken images, missing buy buttons, "Call Now To Order!", restocking fee wording (`sections/yi-support.liquid` had "15% restocking fee"), "warehouse", "every inquiry". Fix in draft, then GO/NO-GO.
+H. Final report to Afo (short, phone friendly): GO/NO-GO, live changes before/after, draft changes, skipped + why, manual to-do list.
+
+### Still on hold (unchanged)
+Publishing, refund policy, standard shipping line A/B/C and Collective shipping profile, compare-at on the 6 Yarbo trimmer bundles.
+
+### Tooling notes learned in session 3
+- `productCreateMedia` is deprecated: use `productUpdate(product: {id}, media: [CreateMediaInput])`. Don't select `media(last:)` in the response (errors, though the write still happens; re-read before retrying).
+- Reorder: `productReorderMedia(id, moves: [{id, newPosition: "0"}])` returns a job.
+- `collectionByHandle` is deprecated: use `collectionByIdentifier(identifier: {handle: ...})`.
+- Connection pages max 100 items.
+- Theme files: commit to this public repo and upsert with `body: {type: URL, value: raw.githubusercontent.com/<sha>/...}` (see section 0.4).
+
+---
+
+## 0. Start here (older, Oct 2026) (updated 2026-10-06, second session)
 
 **Step 0:** test network access first: `curl -sS -o /dev/null -w "%{http_code}\n" https://<host>/` for yardautomationpros.com, cdn.shopify.com, beatbot.com, wybotpool.com, mowrator.com, aiper.com, yarbo.com. `000` with "CONNECT tunnel failed, response 403" means the environment's network policy still blocks it. Stop and tell Afo which hosts are blocked. In the second session all seven were blocked, and GitHub, raw.githubusercontent.com and storage.googleapis.com worked.
 
