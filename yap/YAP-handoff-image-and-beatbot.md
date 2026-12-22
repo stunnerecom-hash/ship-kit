@@ -6,7 +6,21 @@ Read this whole file before touching anything.
 
 ---
 
-## 00. START HERE (updated 2026-12-22, session 3). Read this first; sections below it are older.
+## 00. START HERE (updated 2026-12-23, session 4). Read this first; everything below it is older.
+
+Items A to H below are **done**. Record: `yap/records/site-fixes-2026-12-23.md`.
+- Draft theme `Claude Work - Site Fixes Dec 2026` = `gid://shopify/OnlineStoreTheme/191714853168`. Five small text fixes on top of live. Preview check result: **GO**. Afo publishes, not Claude.
+- If the live theme (188849455408) is edited after 2026-12-22 22:31 UTC, those edits are not in the draft. In that case copy the five files in the record to live instead of publishing the draft.
+- `build-beatbot.js` and `build-beatbot-dive.js` (on Stunner's PC) still hold the old wording. Rebuilding from them would undo the "contiguous US" fix.
+- The iSkim stays on the default template. `yap-beatbot` would need its own iSkim copy first.
+- Tooling: the storefront shows a bot check to curl and headless Playwright. Do not work around it. The app's browser preview worked, one page at a time. `theme_bash` and `theme_screenshot` are rate limited, so make one call a minute.
+
+**Still on hold:** publishing, refund policy, standard shipping line A/B/C, Collective shipping profile, compare-at on the 6 Yarbo trimmer bundles.
+**Question for Afo:** Beatbot pages say 10 to 14 business days (the store wide lead time). The Beatbot product fields quote Beatbot's own policy, ships within 48 hours and 3 to 7 business days on average. Pick one.
+
+---
+
+## 00b. Session 3 notes (2026-12-22, items A to H now done)
 
 ### What changed since October (found at the start of session 3)
 - **The Oct draft theme 188829761840 no longer exists.** Live theme is now `Empire Main - Snow Bundle Fix 2026-10-07` (188849455408). Two other Claude drafts exist and were edited 2026-12-21/22 by another session: `Claude Work - Lymow Delivery 2026-12-21` (191673303344) and `Claude Work - Fmart v2 2026-12-22` (191676481840). **Do not work in those.**
